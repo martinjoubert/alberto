@@ -67,6 +67,7 @@ des services fournissent ou confirment ces informations.
 | Terme | Sens dans ce projet |
 | --- | --- |
 | Index / schéma OpenSearch | L'index regroupe des documents ; son schéma décrit les champs et leurs types. Un nom d'index seul ne décrit pas le sens métier des données. |
+| Alias OpenSearch / rollover | Un alias est un nom stable qui peut désigner plusieurs index physiques. Le rollover ouvre une nouvelle génération d’index. Un shard est une partition interne d’un index. [Configuration PDL](02-configuration.md#configurer-le-pdl-sur-des-alias-multi-index) |
 | Mapping PDL | Correspondance entre concepts métier et champs physiques, avec leurs types, valeurs et relations. Son approbation doit porter sur le sens des champs et leurs preuves. |
 | Catalogue approuvé | Ensemble des mappings actifs autorisés pour les recherches. La disponibilité d'un index et son droit d'accès ne suffisent pas à approuver son mapping. |
 | Corpus / fixture | Le corpus est l'ensemble des données étudiées. Une fixture est un jeu préparé pour reproduire un scénario de test ; celles de la sandbox sont fictives. |

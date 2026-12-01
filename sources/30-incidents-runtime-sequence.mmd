@@ -1,0 +1,48 @@
+sequenceDiagram
+    autonumber
+    actor UI as Open WebUI
+    participant ACL as ACL / LDAP
+    participant MCP as MCP Incidents
+    participant P as Python Incidents
+    participant S as Sources autorisées
+    participant A as Albert
+    UI->>ACL: POST /gptoss/assistant/mcp<br/>Bearer personnel
+    ACL->>ACL: AccessMiddleware<br/>AccessGate.authenticate
+    alt Identité acceptée
+        ACL->>MCP: tools/call<br/>diagnose_observability
+        MCP->>P: IncidentAssistant.run<br/>_run
+        opt Jeton de reprise présent
+            P->>P: Continuations.read
+        end
+        P->>ACL: require_indices<br/>require_resources
+        opt Quatre sources autorisées
+            opt Interprétation nécessaire
+                P->>A: Interpreter.__call__
+                A-->>P: Décision de dialogue
+            end
+            P->>P: _capture → context<br/>Service.diagnose
+            P->>ACL: require_indices<br/>require_resources
+            opt Périmètre valide et autorisé
+                loop Mesures par équipement et métrique
+                    P->>S: Sources.measurements
+                    S-->>P: Points de mesure
+                    P->>P: aggregate
+                end
+                P->>S: Sources.events<br/>logs → documents
+                S-->>P: Observations<br/>Erreurs éventuelles
+                P->>P: guard_result
+                opt Synthèse demandée et preuves autorisées
+                    P->>A: Service.call · rédaction
+                    A-->>P: Analyse structurée
+                    P->>P: Contrôles locaux<br/>render provisoire
+                    P->>A: Service.call · relecture factuelle
+                    A-->>P: Verdict
+                end
+                P->>P: render final<br/>Écriture du rapport
+            end
+        end
+        P-->>MCP: Statut et réponse<br/>Jeton si disponible
+        MCP-->>UI: IncidentResult
+    else Identité refusée
+        ACL-->>UI: Refus HTTP avant l’outil
+    end

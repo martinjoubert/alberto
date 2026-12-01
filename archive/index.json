@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Historical delivery archives, preserved byte-for-byte; use the root README for the current installation.",
-  "previous_root_commit": "d1876cd4b2ad6143f68ff53e1de19bde1cacf675",
+  "previous_root_commit": "68025112f44881487671a7d90d4ee7ebe10b635d",
   "archives": [
     {
       "revision": "legacy-pdl-0.1.0",
@@ -209,10 +209,28 @@
       "sha256": "12d493caf6bd1c0636f7daa449d3ed006b1b2af0fb60a4962fe05f9b9ce46d2a",
       "checksum_path": "archive/r11/rie-si-rie-wikijs-2026-11-18-si-deploy-r11.zip.sha256",
       "checksum_sha256": "7c96f7e65ff343b9cd152e923dfaa1770221105ce8d232a11be324fbc563edcd"
+    },
+    {
+      "revision": "r12",
+      "file": "rie-si-rie-ubuntu-2026-11-19-si-deploy-r12.tar.gz",
+      "path": "archive/r12/rie-si-rie-ubuntu-2026-11-19-si-deploy-r12.tar.gz",
+      "bytes": 10767811,
+      "sha256": "e1fd50634670abe8ff730fe399b2f80784dea0d57ee044832b1051e32cc76deb",
+      "checksum_path": "archive/r12/rie-si-rie-ubuntu-2026-11-19-si-deploy-r12.tar.gz.sha256",
+      "checksum_sha256": "332831a3661341e7115578e87600dd297853c91abbcc31d1a73cd55b77644c20"
+    },
+    {
+      "revision": "r12",
+      "file": "rie-si-rie-wikijs-2026-11-19-si-deploy-r12.zip",
+      "path": "archive/r12/rie-si-rie-wikijs-2026-11-19-si-deploy-r12.zip",
+      "bytes": 20499067,
+      "sha256": "0f10c39652fbdbb5849bf48d5560bb2973532e8def846e06ebb6295144877d27",
+      "checksum_path": "archive/r12/rie-si-rie-wikijs-2026-11-19-si-deploy-r12.zip.sha256",
+      "checksum_sha256": "b678db0090d7f9d3b58883db83888ee9590b5e613ed86e083749cb1d8aede804"
     }
   ],
   "previous_delivery_receipt": {
-    "path": "archive/r11/DELIVERY.json",
-    "sha256": "75a884b7d9e1881b6eca1211e2610c29df040b8eedc106aa57bf581c3c66b328"
+    "path": "archive/r12/DELIVERY.json",
+    "sha256": "ce2e8c0696ecde43d659b145bdcbed7fa4d6b437ae405e126d5130f2b046fd80"
   }
 }

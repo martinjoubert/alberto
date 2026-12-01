@@ -6,6 +6,8 @@ de leurs numéros et ne constituent pas une deuxième installation.
 
 ## Préparer le raccordement
 
+- [Checklist de déploiement et de recette](29-deployment-checklist.md).
+
 - Assistant **Déploiement** dans NiceGUI : [préparation guidée du raccordement](../README.md#6-préparer-le-raccordement-avec-nicegui).
 - [Fiche de raccordement à compléter avec les responsables du SI](26-si-connection-sheet.md).
 - [Détail des fichiers et contrats de configuration](02-configuration.md).
@@ -21,6 +23,7 @@ du guide explique leur saisie dans NiceGUI et l’import des fichiers générés
 ## Comprendre le code, les flux et les accès
 
 - [Architecture et services](03-architecture.md).
+- [Séquences d’appels PDL, Incidents et ACL](30-runtime-call-flows.md).
 - [Moteur et mappings PDL](04-pdl.md).
 - [Diagnostic Incidents et contrats des sources](05-incidents.md).
 - [Identités et ACL des deux UC](06-acl.md).

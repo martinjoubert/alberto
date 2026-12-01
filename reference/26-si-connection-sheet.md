@@ -75,6 +75,7 @@ sont pas développés automatiquement. Un administrateur reste soumis à
 | Source | Informations et preuves à fournir | Destination |
 | --- | --- | --- |
 | OpenSearch PDL | URL HTTPS, CA, lecteur, noms physiques des index, schémas, échantillons, concepts et sens des relations d'identité | `.env`, `config/pdl.yaml`, mappings à approuver |
+| Alias PDL, si retenus | Nom exact, liste exhaustive des membres, filtres et routage de recherche, visibilité de toutes les cibles pour le compte lecteur, responsable du rollover | `discovery.allowed_aliases`, règles exactes dans `access/policy.json` et mappings de chaque membre. [Configuration](02-configuration.md#configurer-le-pdl-sur-des-alias-multi-index) |
 | OpenSearch Incidents | Index logs et documents, champs de filtre/lecture, équipements et fenêtre connue | `.env`, `config/incidents-corpus.json` |
 | VictoriaMetrics | URL HTTPS, authentification lecteur, séries, labels, unités, cadences et une série par équipement/mesure | `.env`, `config/metric-mapping.json` |
 | Inventaire Incidents | Équipements, alias, périmètres, interfaces, dates ISO avec fuseau et provenance | `config/incidents-corpus.json` |
@@ -129,6 +130,7 @@ techniques privilégiés n'ont pas leur place dans le PoC.
 | Cas | Demande et résultat de référence à compléter | Validateur |
 | --- | --- | --- |
 | PDL | Famille, périmètre, filtre, fenêtre/fuseau et résultat exact vérifié dans OpenSearch | Responsable métier PDL |
+| PDL, alias multi-index | Compte couvrant tous les membres et compte à qui il manque un droit. Jeu de référence sur deux index, comparaison lecteur/administrateur et cas de rollover. [Recette PDL](04-pdl.md#rechercher-via-un-alias-opensearch-multi-index) | Métier + administrateur OpenSearch + responsable ACL |
 | PDL, reprise | Même cas sans période, clarification puis complément dans le même fil | Métier + déployeur |
 | Incidents | Équipement, fenêtre, cinq mesures, logs, résolution et clôture distinctes | Hyperviseur |
 | Historique ITSM | Précédent connu, solution acceptée et droits différents entre deux utilisateurs | Responsable ITSM |

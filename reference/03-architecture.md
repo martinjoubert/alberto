@@ -93,6 +93,9 @@ l’ordre de la recette.
 
 ## Diagrammes des démonstrations NiceGUI
 
+Les [séquences d’appels](30-runtime-call-flows.md) détaillent le parcours
+de référence r12 et la branche des alias multi-index ajoutée par r13.
+
 Les quatre figures suivantes reprennent les diagrammes Mermaid présentés dans
 les démonstrations NiceGUI **PDL en 5 minutes** et **Incidents en 5 minutes** :
 les composants applicatifs, puis le déroulement complet d'une demande.
@@ -223,6 +226,11 @@ Un poste utilisateur ne possède aucune clé de signature commune. Il présente
 son jeton individuel. Le backend vérifie son empreinte, son expiration et sa
 révocation, puis relit l'objet LDAP et ses groupes. La politique est réévaluée
 avant les lectures autorisées.
+
+Avec le correctif multi-index de r13, le lecteur PDL résout l’alias configuré
+auprès d’OpenSearch. Il contrôle les droits et les mappings sur tous les index
+physiques obtenus, puis exécute la recherche sur cet ensemble en appliquant
+les filtres et le routage de l’alias. [Parcours PDL multi-index](04-pdl.md#rechercher-via-un-alias-opensearch-multi-index)
 
 Le compte technique OpenSearch ne remplace pas la politique applicative.
 Inversement, les ACL applicatives ne remplacent ni les droits natifs des sources,

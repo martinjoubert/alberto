@@ -147,11 +147,41 @@ sudoedit "$RIE_INSTANCE/access/policy.json"
 ```
 
 Dans `pdl.yaml`, renseigner `discovery.allowed_index_patterns` et
-`required_index_patterns` avec les index réels des familles retenues. Le premier
-limite la découverte ; le second impose leur présence avant `ready`. Les
-concepts/champs seront revus à l'étape 8. Conserver TLS, chemins `/data`,
-variables `${...}` et limites du modèle. Le fichier contient du JSON valide,
-accepté comme YAML ; respecter les virgules.
+`required_index_patterns` avec les noms ou motifs des **index physiques** des
+familles retenues. Le premier limite la découverte. Le second exige pour chaque
+motif au moins un index disponible avec un mapping actif avant `ready`. Si
+`required_index_patterns` est vide, tous les motifs autorisés sont requis.
+Conserver TLS, chemins `/data`, variables `${...}` et limites du modèle. Le
+fichier contient du JSON valide, accepté comme YAML.
+
+#### Configurer le PDL sur des alias multi-index
+
+Utiliser une image moteur qui inclut le correctif multi-index de r13. Dans
+l'objet `discovery` existant, ajouter les **noms exacts** des alias à
+`allowed_aliases`. Exemple illustratif pour deux familles, à adapter aux noms
+confirmés par le responsable OpenSearch.
+
+```json
+{
+  "allowed_index_patterns": ["diomede-bb-*", "diomede-tacacs-*"],
+  "required_index_patterns": ["diomede-bb-*", "diomede-tacacs-*"],
+  "allowed_aliases": ["diomede-bb", "diomede-tacacs"]
+}
+```
+
+Le motif `diomede-bb-*` convient si les index physiques commencent par
+`diomede-bb-`. Ajuster le motif à leur nom réel. PFS et PFAING sont à
+déclarer uniquement si le périmètre retenu les inclut. Dans `policy.json`,
+déclarer chaque index physique par son nom exact, par exemple
+`diomede-bb-000001` et `diomede-bb-000002`, avec la visibilité approuvée.
+Utiliser les noms remontés par la résolution de l'alias, sans numéro de shard.
+
+Faire vérifier par l'administrateur OpenSearch que le compte lecteur voit
+**tous** les membres dans `GET /_alias/<nom-exact>` et peut lire leurs
+métadonnées et documents. Comparer les membres visibles avec le compte lecteur
+à la liste de référence de l'administrateur. Approuver le mapping de chaque
+membre à l'étape 8. Chaque nouveau membre est soumis aux mêmes contrôles.
+[Procédure PDL et recette](04-pdl.md#rechercher-via-un-alias-opensearch-multi-index)
 
 | Champ de `access.json`, objet `ldap` | Valeur à renseigner et sens |
 | --- | --- |
@@ -186,8 +216,9 @@ et le [glossaire](23-glossary.md) explicitent ces termes.
 ### Choisir explicitement les droits initiaux
 
 Dans la politique, conserver `version: 1`, une révision initiale `1` et
-`default: blocked`. Déclarer les **noms exacts** des index PDL, de logs et de
-documents Incidents. Décider séparément `incidents.metrics` et
+`default: blocked`. Sous `indices`, déclarer les **noms physiques exacts** des
+index PDL, de logs et de documents Incidents, y compris les membres des alias
+PDL utilisés. Décider séparément `incidents.metrics` et
 `incidents.tickets` dans `resources` :
 
 | Valeur | Lecture autorisée |
@@ -297,10 +328,10 @@ conserve `allow_webui_assertions: false` et utilise les jetons individuels
 
 ## Définir le PDL et ses droits
 
-Renseigner les motifs de découverte dans `config/pdl.yaml`, puis les noms
-concrets autorisés dans la politique initiale. Ne pas élargir une portée à `*`
-pour faire disparaître un refus. Les comptes lecteurs natifs OpenSearch doivent
-aussi être limités aux index utiles.
+Renseigner les [motifs de découverte et, le cas échéant, les alias
+PDL](#configurer-le-pdl-sur-des-alias-multi-index) dans `config/pdl.yaml`,
+puis les noms physiques exacts dans la politique initiale. Limiter le compte
+lecteur natif OpenSearch aux index utiles à ce raccordement.
 
 Adapter les concepts, champs et relations du fichier de mappings avec l'expert
 métier. Valider, importer des revues en attente, puis approuver leurs identifiants

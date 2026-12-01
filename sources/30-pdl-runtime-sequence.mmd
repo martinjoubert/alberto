@@ -1,0 +1,40 @@
+sequenceDiagram
+    autonumber
+    actor UI as Open WebUI
+    participant ACL as ACL / LDAP
+    participant MCP as MCP PDL
+    participant P as Python PDL
+    participant A as Albert
+    participant OS as OpenSearch
+    UI->>ACL: POST /mcp<br/>Bearer personnel
+    ACL->>ACL: AccessMiddleware<br/>AccessGate.authenticate
+    alt Identité acceptée
+        ACL->>MCP: tools/call<br/>investigate_pdl
+        MCP->>P: Dialogue.run
+        opt Jeton de reprise présent
+            P->>P: StateStore.read
+        end
+        P->>A: Interpreter.__call__ · intention
+        A-->>P: Décision de dialogue
+        opt Exécution métier demandée
+            P->>P: RIEAgentService.investigate<br/>AlbertPlanner.propose
+            opt Critères suffisants
+                P->>A: _request_proposal
+                A-->>P: Proposition de plan
+            end
+            opt Plan de comptage exécutable
+                P->>P: validate_proposal<br/>compile_plan
+                P->>ACL: ReadOnlyOpenSearch.search<br/>require_indices
+                opt Index physique autorisé
+                    P->>OS: POST _search
+                    OS-->>P: Résultats et état de la recherche
+                    P->>P: summarize → _persist_report<br/>render_result
+                end
+            end
+            P->>P: guard_result
+        end
+        P-->>MCP: Statut et réponse<br/>Jeton si disponible
+        MCP-->>UI: Résultat MCP
+    else Identité refusée
+        ACL-->>UI: Refus HTTP avant l’outil
+    end

@@ -117,7 +117,7 @@ sauvegarde. Toute modification d'un LDAP existant suit sa procédure d'administr
 
 | Objet de politique | Lectures contrôlées |
 | --- | --- |
-| `indices.PHYSICAL_INDEX_NAME` | Index PDL et index de logs/documents Incidents ; chaque index concret du rapprochement est vérifié |
+| `indices.PHYSICAL_INDEX_NAME` | Index PDL et index de logs/documents Incidents. Chaque index physique d’un alias PDL configuré et chaque index d’un rapprochement sont vérifiés. |
 | `resources.incidents.metrics` | Lectures VictoriaMetrics de l'UC Incidents |
 | `resources.incidents.tickets` | Snapshot de tickets Incidents et recherche historique ITSM-NG facultative, solutions, suivis et extraits du rapport |
 | `resources.pdl.zabbix.host.ID` | Métadonnées de l'hôte Zabbix exact, si le connecteur facultatif est activé |
@@ -128,6 +128,13 @@ Les visibilités sont `blocked` (personne), `internal` (internes) et
 interdite.** Les noms de ressources sont exacts, sans joker ; ils ne sont pas des index
 OpenSearch. Les droits natifs des comptes lecteurs de chaque
 source restent à configurer par le SI en complément.
+
+Avec le correctif multi-index de r13, l’entrée `discovery.allowed_aliases` dans
+`pdl.yaml` permet au PDL de résoudre un alias. Les règles sous `indices`
+gardent les noms physiques exacts. Si un seul membre est hors droit pour
+l'utilisateur, la demande sur cet alias est refusée avant la recherche de
+documents. Lors d’un rollover, le nouvel index doit recevoir sa règle et son
+mapping approuvé avant d’être lu. [Configuration et recette PDL](04-pdl.md#rechercher-via-un-alias-opensearch-multi-index)
 
 Le [connecteur historique ITSM-NG 1.6.17](15-itsm-precedents.md) utilise des
 credentials individuels liés au sujet LDAP stable et vérifie l'identité native.

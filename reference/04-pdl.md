@@ -632,6 +632,7 @@ dans le modèle `deploy/ubuntu/examples/pdl.json`.
 | `discovery.max_indices` | 20 | 1 à 200 index physiques découverts et participants à une résolution d'identité |
 | `discovery.max_fields_per_index` | 500 | 1 à 10 000 champs par index ; aucun champ n'est supprimé silencieusement |
 | `discovery.required_index_patterns` | liste vide | Un index résolu avec mapping actif au hash du dernier inventaire est nécessaire pour chaque motif ; si la liste est vide, chaque motif de `allowed_index_patterns` est requis |
+| `discovery.allowed_aliases` | liste vide | Jusqu’à 20 noms d’alias exacts et distincts. Chaque membre doit être découvert, autorisé et couvert par un mapping actif. |
 | `limits.max_identity_documents` | 1 000 | 1 à 10 000 documents par lecture d'identité, indépendamment de la limite des logs affichés |
 | `limits.max_context_bytes` | 1 048 576 | 1 à 1 048 576 octets pour la requête complète au planner, à adapter à la capacité du modèle |
 
@@ -677,6 +678,63 @@ approbations lors de sa détection par un rafraîchissement ; `/readiness` réso
 les noms d'index en direct mais compare les approbations au dernier inventaire
 local, sans relire tous les schémas. Une simple modification des valeurs, sans changement de schéma,
 n'établit aucune nouvelle validation sémantique automatique.
+
+## Rechercher via un alias OpenSearch multi-index
+
+Le correctif multi-index de r13 permet de cibler par un alias plusieurs générations
+physiques d’une même source pour une recherche, un comptage ou une agrégation
+simple. Le parcours Équipements peut également utiliser ces alias dans les
+recherches d’identité et de logs. Pour ces recherches, les
+champs et types utilisés par la requête doivent être compatibles entre les
+générations, et chaque mapping doit être approuvé pour son index physique.
+
+Le [guide de configuration](02-configuration.md#configurer-le-pdl-sur-des-alias-multi-index)
+donne un exemple avec les motifs physiques, les noms d'alias et les règles à
+préparer par index. Activer le réglage avec une image moteur construite à
+partir du correctif multi-index de r13.
+
+Par défaut, `allowed_aliases` est vide. Conserver `allowed_index_patterns` et
+`required_index_patterns` pour les index physiques. Chaque membre de l’alias
+doit être couvert par les motifs autorisés, autorisé par les ACL de l’utilisateur
+et couvert par une approbation de mapping valide. Le moteur relit la composition
+de l’alias lors de la demande, applique ses filtres et préserve son routage de
+recherche lorsqu’il est commun. Une résolution incomplète, un membre refusé,
+un mapping incompatible, un filtre non pris en charge ou des routages différents
+bloquent la lecture de l’alias entier. Le lecteur OpenSearch doit pouvoir lire
+avec `indices:admin/aliases/get` les métadonnées de chaque alias configuré et de
+toutes ses cibles. Le contrôle `ready` couvre les membres renvoyés au lecteur.
+Comparer cette liste à celle de l’administrateur lors de la mise en service.
+Les data streams sont hors de ce périmètre.
+
+Si un motif renvoie `alias_or_stream_not_supported`, vérifier d’abord que
+l’image moteur inclut le correctif et que les noms d’alias sont déclarés dans
+`allowed_aliases`. Faire contrôler le résultat de la résolution OpenSearch
+pour repérer un data stream dans le motif.
+
+Sur l’instance de recette, appliquer la configuration selon l’[étape 7 du guide](../README.md#7-valider-récupérer-les-images-et-démarrer),
+puis actualiser et vérifier l’inventaire par **Mappings PDL** ou par CLI.
+
+```bash
+sudo python3 deploy/ubuntu/manage.py pdl "$RIE_INSTANCE" --username LDAP_USERNAME -- refresh
+sudo python3 deploy/ubuntu/manage.py pdl "$RIE_INSTANCE" --username LDAP_USERNAME -- inspect
+```
+
+1. Avec un compte autorisé sur deux générations de test et des mappings
+   approuvés, demander les événements d’une période connue en nommant l’alias.
+   Vérifier les résultats des deux générations et l’exclusion d’un événement
+   hors du filtre de l’alias. Rejouer la période en comptage puis en agrégation
+   simple et comparer aux valeurs de référence.
+2. Avec un compte de test autorisé sur une seule génération, rejouer la même
+   demande. Vérifier le refus de l’alias entier.
+3. En recette, faire rattacher une génération qui n'a ni droit ni mapping
+   approuvé. Vérifier le refus, puis faire attribuer le droit sur son nom
+   physique. Rejouer pour constater le blocage faute de mapping. Actualiser
+   l’inventaire et approuver le mapping avant de revalider le résultat global.
+
+Le 1er décembre 2026, la recette locale sur OpenSearch 3.10.0 a vérifié ces
+branches avec Albert simulé et la politique applicative réelle du PoC.
+L'administrateur du SI doit encore qualifier les droits natifs du compte
+lecteur avec le plugin Security et les index de sa recette.
 
 ## Relations entre index
 

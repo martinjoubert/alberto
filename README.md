@@ -15,15 +15,30 @@ fictif. Dans le SI réel, utiliser les paramètres et cas de recette validés pa
 ses responsables. Les [compléments](reference/README.md) détaillent les sujets
 auxquels une étape renvoie.
 
+La [checklist de déploiement](reference/29-deployment-checklist.md) accompagne le
+raccordement et la recette.
+
 ## Avant de commencer
 
-Télécharger l’[archive source](https://github.com/martinjoubert/alberto/raw/refs/heads/main/releases/r12/rie-si-rie-ubuntu-2026-11-19-si-deploy-r12.tar.gz)
-et [son fichier SHA-256](https://github.com/martinjoubert/alberto/raw/refs/heads/main/releases/r12/rie-si-rie-ubuntu-2026-11-19-si-deploy-r12.tar.gz.sha256).
-Le [paquet documentaire Wiki.js](https://github.com/martinjoubert/alberto/raw/refs/heads/main/releases/r12/rie-si-rie-wikijs-2026-11-19-si-deploy-r12.zip)
+**Livraison r13 du 1er décembre 2026.** Le PDL peut rechercher via un alias
+OpenSearch qui couvre plusieurs index. Chaque index garde sa règle d'accès et
+son mapping approuvé. Ce changement a été vérifié en laboratoire sur
+OpenSearch 3.10.0, avec Albert simulé. Les droits natifs du SI restent à
+qualifier. [Configuration et recette des alias](reference/04-pdl.md#rechercher-via-un-alias-opensearch-multi-index)
+
+Sur une instance r12 existante, conserver ses données et sa configuration.
+Suivre la [procédure de mise à jour et de retour arrière](reference/27-development-and-images.md#corriger-après-le-premier-déploiement)
+avec les images moteur et NiceGUI reconstruites à partir de r13. Le client
+Open WebUI peut conserver son image.
+
+
+Télécharger l’[archive source](https://github.com/martinjoubert/alberto/raw/refs/heads/main/releases/r13/rie-si-rie-ubuntu-2026-12-01-si-deploy-r13.tar.gz)
+et [son fichier SHA-256](https://github.com/martinjoubert/alberto/raw/refs/heads/main/releases/r13/rie-si-rie-ubuntu-2026-12-01-si-deploy-r13.tar.gz.sha256).
+Le [paquet documentaire Wiki.js](https://github.com/martinjoubert/alberto/raw/refs/heads/main/releases/r13/rie-si-rie-wikijs-2026-12-01-si-deploy-r13.zip)
 permet de conserver les pages et diagrammes hors du dépôt.
 
 Les paquets de la version courante sont regroupés dans
-[`releases/r12`](https://github.com/martinjoubert/alberto/tree/main/releases/r12).
+[`releases/r13`](https://github.com/martinjoubert/alberto/tree/main/releases/r13).
 Les [anciennes livraisons](https://github.com/martinjoubert/alberto/tree/main/archive)
 restent disponibles pour consulter l’historique.
 
@@ -123,11 +138,11 @@ distinctes. Ne pas extraire par-dessus un dossier existant.
 # Entre dans le dossier de réception du paquet ; adapter si le SI l'a remis ailleurs.
 cd "$HOME/deploy"
 # Désigne le nom exact de l'archive de cette livraison, à comparer au reçu.
-export RIE_ARCHIVE=rie-si-rie-ubuntu-2026-11-19-si-deploy-r12.tar.gz
+export RIE_ARCHIVE=rie-si-rie-ubuntu-2026-12-01-si-deploy-r13.tar.gz
 # Vérifie l'archive contre son fichier SHA-256 reçu ; attendre OK.
 sha256sum -c "$RIE_ARCHIVE.sha256"
 # Choisit un dossier neuf pour cette version des sources.
-export RIE_SOURCES="$HOME/rie-deploy-sources-2026-11-19-r12"
+export RIE_SOURCES="$HOME/rie-deploy-sources-2026-12-01-r13"
 # Crée le dossier ; s'il existe, choisir un autre nom avant extraction.
 mkdir "$RIE_SOURCES"
 # Extrait les sources ; aucun logiciel ni service n'est installé.
@@ -358,6 +373,11 @@ réussissent sans sortie. Aucun service n’est encore démarré.
 
 **Passer à l’étape 7.** Les fichiers de connexion et les droits initiaux sont
 prêts. Les mappings PDL et l’historique ITSM seront configurés aux étapes 8 et 9.
+
+Si le PDL doit interroger un alias multi-index, compléter manuellement
+`config/pdl.yaml` et les droits physiques avant l’étape 7. La procédure
+s’applique aussi à une installation par fichiers sans l’assistant de
+raccordement. [Configuration des alias PDL](reference/02-configuration.md#configurer-le-pdl-sur-des-alias-multi-index)
 
 ## 7. Valider, récupérer les images et démarrer
 

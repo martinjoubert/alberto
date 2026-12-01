@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "release_revision": "r13",
+  "date": "2026-12-01",
+  "source_commit": "2ab297f45f92a5b9b8c2609d1e9f0bda0c59ff92",
+  "source_dirty": false,
+  "path_base": "repository_root",
+  "archives": [
+    {
+      "kind": "source",
+      "file": "rie-si-rie-ubuntu-2026-12-01-si-deploy-r13.tar.gz",
+      "path": "releases/r13/rie-si-rie-ubuntu-2026-12-01-si-deploy-r13.tar.gz",
+      "bytes": 10806461,
+      "sha256": "4f89a3b54d5a281c2ae37455c14f1391df787651d4ab2072ddf3fe093dc54821"
+    },
+    {
+      "kind": "documentation",
+      "file": "rie-si-rie-wikijs-2026-12-01-si-deploy-r13.zip",
+      "path": "releases/r13/rie-si-rie-wikijs-2026-12-01-si-deploy-r13.zip",
+      "bytes": 20583861,
+      "sha256": "859c3c84f02334d5c859d8f7688821c44c7ae80e2fc88a1cea93d6ac9b0a54f7"
+    }
+  ],
+  "runtime_context": "e82a6de366f25893f673",
+  "portal_context": "766745b48a302c12cdff",
+  "change_scope": "PDL multi-index OpenSearch alias resolution, physical index ACL/mappings, operator documentation.",
+  "documentation": {
+    "guide": "README.md",
+    "reference_directory": "reference",
+    "pages": 32,
+    "source_guide": "docs/si-rie/README.md"
+  },
+  "history": {
+    "previous_delivery_receipt": "archive/r12/DELIVERY.json",
+    "historical_bytes_modified": false
+  },
+  "qualification": {
+    "opensearch": "3.10.0",
+    "opensearch_recipe": "local_native_arm64",
+    "alias_cases_passed": 7,
+    "equipment_case_passed": true,
+    "albert": "simulated",
+    "opensearch_security_plugin": "not_exercised",
+    "si_reception": "not_qualified"
+  },
+  "validation": {
+    "offline_regressions": {
+      "incidents": {
+        "tests": 562,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "pdl": {
+        "tests": 255,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "source": {
+        "tests": 620,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1
+      }
+    },
+    "source_archive_verified_outside_repository": true,
+    "source_archive_files_verified": 319,
+    "wiki_files": 251
+  },
+  "gitlab_history_included": false,
+  "private_credentials_included": false,
+  "si_registry_images": "Build and approve the runtime and portal images from these sources for the target architecture. This publication contains source and documentation packages. The existing Open WebUI client image can be retained."
+}
